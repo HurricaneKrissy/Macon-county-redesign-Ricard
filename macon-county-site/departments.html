@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments - Macon County, NC</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Explore Macon County departments including Health Services, Planning & Permitting, IT, Senior Services, and more.">
+    <meta name="keywords" content="Macon County departments, health services, planning permits, GIS, senior services, North Carolina">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+  <style>
+        :root {
+            --macon-blue: #1e3a8a;
+            --seal-gold: #ca8a04;
+            --dark-slate: #1f2937;
+            --cloud-gray: #f3f4f6;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-slate);
+            background-color: var(--cloud-gray);
+        }
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            background-color: var(--macon-blue) !important;
+            padding: 20px 0;
+        }
+        .navbar-brand {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .navbar-brand img {
+            height: 90px;
+            width: auto;
+        }
+        .nav-link {
+            font-size: 1.1rem !important;
+            font-weight: 600 !important;
+            padding: 8px 16px !important;
+            color: white !important;
+        }
+        .nav-link:hover {
+            color: var(--seal-gold) !important;
+        }
+        .dropdown-menu {
+            font-size: 1rem;
+        }
+        
+        /* PHOTO HEADER */
+        .photo-header {
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0;
+            color: white !important;
+            text-align: center;
+            position: relative;
+        }
+        .photo-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .photo-header .container {
+            position: relative;
+            z-index: 1;
+        }
+        .photo-header h1 {
+            font-size: 3.5rem !important;
+            font-weight: 800 !important;
+            margin-bottom: 15px;
+            color: white !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+        }
+        .photo-header .lead {
+            font-size: 1.5rem;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        /* CAROUSEL (for index.html only) */
+        .carousel-item {
+            height: 550px;
+        }
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+        }
+        .carousel-caption h1 {
+            font-size: 3.5rem !important;
+            font-weight: 800 !important;
+            color: white !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+            margin-bottom: 15px;
+        }
+        .carousel-caption h2 {
+            font-size: 2.5rem !important;
+            font-weight: 800 !important;
+            color: white !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+        }
+        .carousel-caption p {
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .carousel-caption {
+            background-color: rgba(31, 41, 55, 0.85);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        /* CARDS */
+        .card {
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .card-title {
+            color: var(--macon-blue);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        /* NEWS CARDS - LIMIT HEIGHT (for index.html) */
+        .news-card {
+            max-height: 200px;
+            overflow: hidden;
+        }
+        
+        /* SECTION HEADINGS */
+        .container h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--macon-blue);
+            margin-bottom: 30px;
+        }
+        
+        /* BUTTONS */
+        .btn-primary {
+            background-color: var(--seal-gold);
+            border-color: var(--seal-gold);
+            color: var(--dark-slate);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 10px 24px;
+            border-radius: 6px;
+        }
+        .btn-primary:hover {
+            background-color: #b47804;
+            border-color: #b47804;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* ALERT BOX (for public-safety.html) */
+        .alert-danger {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* FORM STYLING (for contact.html) */
+        .form-label {
+            font-weight: 600;
+            color: var(--macon-blue);
+        }
+        .form-control {
+            border: 2px solid #d1d5db;
+            padding: 10px;
+        }
+        .form-control:focus {
+            border-color: var(--macon-blue);
+            box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.25);
+        }
+        
+        /* FOOTER WITH LOGO - FIXED SIZE */
+        footer {
+            background-color: var(--dark-slate);
+        }
+        footer .footer-logo {
+            height: 140px;
+            width: auto;
+            max-width: 140px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="img/LOGO_Macon_trans.png" alt="Macon County official seal showing courthouse and established 1828">
+                <span class="ms-2">Macon County, NC</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="government.html" id="govDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Government
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="govDropdown">
+                            <li><a class="dropdown-item" href="government.html">Overview</a></li>
+                            <li><a class="dropdown-item" href="government.html#commissioners">Board of Commissioners</a></li>
+                            <li><a class="dropdown-item" href="government.html#manager">County Manager</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="departments.html" id="deptDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-current="page">
+                            Departments
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="deptDropdown">
+                            <li><a class="dropdown-item" href="departments.html">All Departments</a></li>
+                            <li><a class="dropdown-item" href="departments.html#health">Health Services</a></li>
+                            <li><a class="dropdown-item" href="departments.html#planning">Planning & Permits</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="public-safety.html">Public Safety</a></li>
+                    <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="photo-header" style="background-image: url('https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1920');">
+        <div class="container">
+            <h1>County Departments</h1>
+            <p class="lead">Providing essential services to Macon County residents</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <h2 id="health" class="mb-4">Health & Human Services</h2>
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Health Department</h3>
+                        <p class="card-text">Provides immunizations, health screenings, environmental health services, and programs for maternal and child health.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2081</p>
+                        <p class="mb-3"><strong>Email:</strong> health@maconnc.org</p>
+                        <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Social Services</h3>
+                        <p class="card-text">Administers programs for food assistance, Medicaid, child protective services, and adult services.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2125</p>
+                        <p class="mb-3"><strong>Email:</strong> dss@maconnc.org</p>
+                        <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="planning" class="mb-4">Planning & Development</h2>
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Planning & Permitting</h3>
+                        <p class="card-text">Issues building permits, conducts inspections, manages zoning regulations, and oversees land use planning.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2102</p>
+                        <p class="mb-3"><strong>Email:</strong> planning@maconnc.org</p>
+                        <a href="#" class="btn btn-primary btn-sm">Apply for Permits</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Solid Waste & Recycling</h3>
+                        <p class="card-text">Manages county landfill operations, recycling programs, and household hazardous waste collection.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2224</p>
+                        <p class="mb-3"><strong>Email:</strong> recycling@maconnc.org</p>
+                        <a href="#" class="btn btn-primary btn-sm">Recycling Info</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="mb-4">Technology & Information Services</h2>
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Information Technology / GIS</h3>
+                        <p class="card-text">Manages county technology infrastructure and provides Geographic Information System mapping services for property research.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2089</p>
+                        <p class="mb-3"><strong>Email:</strong> gis@maconnc.org</p>
+                        <a href="#" class="btn btn-primary btn-sm">Access GIS Maps</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Human Resources</h3>
+                        <p class="card-text">Manages county employment, benefits, recruitment, and employee relations for all county departments.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2133</p>
+                        <p class="mb-3"><strong>Email:</strong> hr@maconnc.org</p>
+                        <a href="#" class="btn btn-primary btn-sm">Job Opportunities</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="mb-4">Additional Services</h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Senior Services</h3>
+                        <p class="card-text">Provides meals, transportation, recreational activities, and assistance programs for older adults.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2058</p>
+                        <p class="mb-0"><strong>Email:</strong> seniors@maconnc.org</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Budget & Finance</h3>
+                        <p class="card-text">Manages county budget planning, financial reporting, accounts payable, and procurement services.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2071</p>
+                        <p class="mb-0"><strong>Email:</strong> finance@maconnc.org</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ <!-- Footer with Logo -->
+    <footer class="py-4 text-white">
+        <div class="container text-center">
+            <img src="img/LOGO_Macon_trans.png" alt="Macon County Seal" class="footer-logo">
+            <p class="mb-2"><strong>Macon County, North Carolina</strong></p>
+            <p class="mb-2">5 West Main Street | Franklin, NC 28734 | (828) 349-2000</p>
+            <p class="small mb-2">&copy; 2025 Macon County Government. All Rights Reserved.</p>
+            <p class="small mb-0">Images courtesy of <a href="https://www.pexels.com" class="text-white" target="_blank">Pexels.com</a></p>
+        </div>
+    </footer>
+
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

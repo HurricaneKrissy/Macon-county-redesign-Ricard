@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government - Macon County, NC</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Learn about Macon County government offices including the Board of Commissioners, County Manager, and elected officials.">
+    <meta name="keywords" content="Macon County government, commissioners, county manager, elected officials, North Carolina">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+   <style>
+        :root {
+            --macon-blue: #1e3a8a;
+            --seal-gold: #ca8a04;
+            --dark-slate: #1f2937;
+            --cloud-gray: #f3f4f6;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-slate);
+            background-color: var(--cloud-gray);
+        }
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            background-color: var(--macon-blue) !important;
+            padding: 20px 0;
+        }
+        .navbar-brand {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .navbar-brand img {
+            height: 90px;
+            width: auto;
+        }
+        .nav-link {
+            font-size: 1.1rem !important;
+            font-weight: 600 !important;
+            padding: 8px 16px !important;
+            color: white !important;
+        }
+        .nav-link:hover {
+            color: var(--seal-gold) !important;
+        }
+        .dropdown-menu {
+            font-size: 1rem;
+        }
+        
+        /* PHOTO HEADER */
+        .photo-header {
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0;
+            color: white !important;
+            text-align: center;
+            position: relative;
+        }
+        .photo-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .photo-header .container {
+            position: relative;
+            z-index: 1;
+        }
+        .photo-header h1 {
+            font-size: 3.5rem !important;
+            font-weight: 800 !important;
+            margin-bottom: 15px;
+            color: white !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+        }
+        .photo-header .lead {
+            font-size: 1.5rem;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        /* CAROUSEL (for index.html only) */
+        .carousel-item {
+            height: 550px;
+        }
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+        }
+        .carousel-caption h1 {
+            font-size: 3.5rem !important;
+            font-weight: 800 !important;
+            color: white !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+            margin-bottom: 15px;
+        }
+        .carousel-caption h2 {
+            font-size: 2.5rem !important;
+            font-weight: 800 !important;
+            color: white !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+        }
+        .carousel-caption p {
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .carousel-caption {
+            background-color: rgba(31, 41, 55, 0.85);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        /* CARDS */
+        .card {
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .card-title {
+            color: var(--macon-blue);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        /* NEWS CARDS - LIMIT HEIGHT (for index.html) */
+        .news-card {
+            max-height: 200px;
+            overflow: hidden;
+        }
+        
+        /* SECTION HEADINGS */
+        .container h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--macon-blue);
+            margin-bottom: 30px;
+        }
+        
+        /* BUTTONS */
+        .btn-primary {
+            background-color: var(--seal-gold);
+            border-color: var(--seal-gold);
+            color: var(--dark-slate);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 10px 24px;
+            border-radius: 6px;
+        }
+        .btn-primary:hover {
+            background-color: #b47804;
+            border-color: #b47804;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* ALERT BOX (for public-safety.html) */
+        .alert-danger {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* FORM STYLING (for contact.html) */
+        .form-label {
+            font-weight: 600;
+            color: var(--macon-blue);
+        }
+        .form-control {
+            border: 2px solid #d1d5db;
+            padding: 10px;
+        }
+        .form-control:focus {
+            border-color: var(--macon-blue);
+            box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.25);
+        }
+        
+        /* FOOTER WITH LOGO - FIXED SIZE */
+        footer {
+            background-color: var(--dark-slate);
+        }
+        footer .footer-logo {
+            height: 140px;
+            width: auto;
+            max-width: 140px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="img/LOGO_Macon_trans.png" alt="Macon County official seal showing courthouse and established 1828">
+                <span class="ms-2">Macon County, NC</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="government.html" id="govDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-current="page">
+                            Government
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="govDropdown">
+                            <li><a class="dropdown-item" href="government.html">Overview</a></li>
+                            <li><a class="dropdown-item" href="government.html#commissioners">Board of Commissioners</a></li>
+                            <li><a class="dropdown-item" href="government.html#manager">County Manager</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="departments.html" id="deptDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Departments
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="deptDropdown">
+                            <li><a class="dropdown-item" href="departments.html">All Departments</a></li>
+                            <li><a class="dropdown-item" href="departments.html#health">Health Services</a></li>
+                            <li><a class="dropdown-item" href="departments.html#planning">Planning & Permits</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="public-safety.html">Public Safety</a></li>
+                    <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header with Photo -->
+    <div class="photo-header" style="background-image: url('https://images.pexels.com/photos/8815909/pexels-photo-8815909.jpeg?auto=compress&cs=tinysrgb&w=1920');">
+        <div class="container">
+            <h1>County Government</h1>
+            <p class="lead">Serving Macon County with integrity and transparency</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row mb-5">
+            <div class="col-lg-8">
+                <h2>About Macon County Government</h2>
+                <p>Macon County government is committed to providing efficient, responsive services to our residents and businesses. Our elected officials and dedicated staff work together to maintain infrastructure, protect public safety, and enhance quality of life throughout the county.</p>
+                <p>The county operates under a commission-manager form of government, with an elected Board of Commissioners setting policy and hiring a professional County Manager to oversee daily operations.</p>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Quick Links</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#commissioners">Board of Commissioners</a></li>
+                            <li class="mb-2"><a href="#manager">County Manager</a></li>
+                            <li class="mb-2"><a href="#elections">Board of Elections</a></li>
+                            <li class="mb-2"><a href="contact.html">Contact Government</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="commissioners" class="mb-4">Board of Commissioners</h2>
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Ronnie Beale - Chairman</h3>
+                        <p class="text-muted small">District 1</p>
+                        <p class="card-text">Chairman Beale has served Macon County for over 15 years, focusing on economic development and infrastructure improvements.</p>
+                        <p class="mb-0"><strong>Email:</strong> commissioners@maconnc.org</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Gary Shields - Vice Chairman</h3>
+                        <p class="text-muted small">District 2</p>
+                        <p class="card-text">Vice Chairman Shields brings extensive experience in public administration and community engagement to the board.</p>
+                        <p class="mb-0"><strong>Email:</strong> commissioners@maconnc.org</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title h6">Commissioner Karl Gillespie</h3>
+                        <p class="text-muted small">District 3</p>
+                        <p class="mb-0"><strong>Email:</strong> commissioners@maconnc.org</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title h6">Commissioner Danny Antoine</h3>
+                        <p class="text-muted small">District 4</p>
+                        <p class="mb-0"><strong>Email:</strong> commissioners@maconnc.org</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title h6">Commissioner Paul Higdon</h3>
+                        <p class="text-muted small">District 5</p>
+                        <p class="mb-0"><strong>Email:</strong> commissioners@maconnc.org</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <div class="card" id="manager">
+                    <div class="card-body">
+                        <h3 class="card-title">County Manager</h3>
+                        <p class="card-text"><strong>Derek Roland</strong></p>
+                        <p class="card-text">The County Manager serves as the chief administrative officer, overseeing day-to-day operations, managing county departments, and implementing policies set by the Board of Commissioners.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2100</p>
+                        <p class="mb-0"><strong>Email:</strong> manager@maconnc.org</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card" id="elections">
+                    <div class="card-body">
+                        <h3 class="card-title">Board of Elections</h3>
+                        <p class="card-text">The Board of Elections conducts fair and accurate elections, maintains voter registration records, and provides information on voting procedures.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2034</p>
+                        <p class="mb-1"><strong>Email:</strong> elections@maconnc.org</p>
+                        <a href="#" class="btn btn-primary btn-sm mt-2">Voter Information</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Register of Deeds</h3>
+                        <p class="card-text">The Register of Deeds maintains official land records, marriage licenses, and vital statistics for Macon County.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2042</p>
+                        <p class="mb-0"><strong>Email:</strong> deeds@maconnc.org</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Tax Department</h3>
+                        <p class="card-text">The Tax Department collects property taxes, vehicle taxes, and provides property valuation services.</p>
+                        <p class="mb-1"><strong>Phone:</strong> (828) 349-2094</p>
+                        <p class="mb-0"><strong>Email:</strong> tax@maconnc.org</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <!-- Footer with Logo -->
+    <footer class="py-4 text-white">
+        <div class="container text-center">
+            <img src="img/LOGO_Macon_trans.png" alt="Macon County Seal" class="footer-logo">
+            <p class="mb-2"><strong>Macon County, North Carolina</strong></p>
+            <p class="mb-2">5 West Main Street | Franklin, NC 28734 | (828) 349-2000</p>
+            <p class="small mb-2">&copy; 2025 Macon County Government. All Rights Reserved.</p>
+            <p class="small mb-0">Images courtesy of <a href="https://www.pexels.com" class="text-white" target="_blank">Pexels.com</a></p>
+        </div>
+    </footer>
+      
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

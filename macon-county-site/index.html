@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Macon County, NC</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Official website of Macon County, North Carolina. Access county services, pay taxes, find permits, and connect with your local government.">
+    <meta name="keywords" content="Macon County, North Carolina, county government, Franklin NC, local services, pay taxes, permits">
+    <meta name="author" content="Macon County Government">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+ <style>
+        :root {
+            --macon-blue: #1e3a8a;
+            --seal-gold: #ca8a04;
+            --dark-slate: #1f2937;
+            --cloud-gray: #f3f4f6;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-slate);
+            background-color: var(--cloud-gray);
+        }
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            background-color: var(--macon-blue) !important;
+            padding: 20px 0;
+        }
+        .navbar-brand {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .navbar-brand img {
+            height: 90px;
+            width: auto;
+        }
+        .nav-link {
+            font-size: 1.1rem !important;
+            font-weight: 600 !important;
+            padding: 8px 16px !important;
+            color: white !important;
+        }
+        .nav-link:hover {
+            color: var(--seal-gold) !important;
+        }
+        .dropdown-menu {
+            font-size: 1rem;
+        }
+        
+        /* PHOTO HEADER */
+        .photo-header {
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0;
+            color: white !important;
+            text-align: center;
+            position: relative;
+        }
+        .photo-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .photo-header .container {
+            position: relative;
+            z-index: 1;
+        }
+        .photo-header h1 {
+            font-size: 3.5rem !important;
+            font-weight: 800 !important;
+            margin-bottom: 15px;
+            color: white !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+        }
+        .photo-header .lead {
+            font-size: 1.5rem;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        /* CAROUSEL (for index.html only) */
+        .carousel-item {
+            height: 550px;
+        }
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+        }
+        .carousel-caption h1 {
+            font-size: 3.5rem !important;
+            font-weight: 800 !important;
+            color: white !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+            margin-bottom: 15px;
+        }
+        .carousel-caption h2 {
+            font-size: 2.5rem !important;
+            font-weight: 800 !important;
+            color: white !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+        }
+        .carousel-caption p {
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .carousel-caption {
+            background-color: rgba(31, 41, 55, 0.85);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        /* CARDS */
+        .card {
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .card-title {
+            color: var(--macon-blue);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        /* NEWS CARDS - LIMIT HEIGHT (for index.html) */
+        .news-card {
+            max-height: 200px;
+            overflow: hidden;
+        }
+        
+        /* SECTION HEADINGS */
+        .container h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--macon-blue);
+            margin-bottom: 30px;
+        }
+        
+        /* BUTTONS */
+        .btn-primary {
+            background-color: var(--seal-gold);
+            border-color: var(--seal-gold);
+            color: var(--dark-slate);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 10px 24px;
+            border-radius: 6px;
+        }
+        .btn-primary:hover {
+            background-color: #b47804;
+            border-color: #b47804;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* ALERT BOX (for public-safety.html) */
+        .alert-danger {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* FORM STYLING (for contact.html) */
+        .form-label {
+            font-weight: 600;
+            color: var(--macon-blue);
+        }
+        .form-control {
+            border: 2px solid #d1d5db;
+            padding: 10px;
+        }
+        .form-control:focus {
+            border-color: var(--macon-blue);
+            box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.25);
+        }
+        
+        /* FOOTER WITH LOGO - FIXED SIZE */
+        footer {
+            background-color: var(--dark-slate);
+        }
+        footer .footer-logo {
+            height: 140px;
+            width: auto;
+            max-width: 140px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="img/LOGO_Macon_trans.png" alt="Macon County official seal showing courthouse and established 1828">
+                <span class="ms-2">Macon County, NC</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Home</a></li>
+                    
+                    <!-- Dropdown for Government -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="government.html" id="govDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Government
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="govDropdown">
+                            <li><a class="dropdown-item" href="government.html">Overview</a></li>
+                            <li><a class="dropdown-item" href="government.html#commissioners">Board of Commissioners</a></li>
+                            <li><a class="dropdown-item" href="government.html#manager">County Manager</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Dropdown for Departments -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="departments.html" id="deptDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Departments
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="deptDropdown">
+                            <li><a class="dropdown-item" href="departments.html">All Departments</a></li>
+                            <li><a class="dropdown-item" href="departments.html#health">Health Services</a></li>
+                            <li><a class="dropdown-item" href="departments.html#planning">Planning & Permits</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item"><a class="nav-link" href="public-safety.html">Public Safety</a></li>
+                    <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carousel / Hero Section -->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Welcome slide"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Community slide"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Services slide"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.pexels.com/photos/2166711/pexels-photo-2166711.jpeg?auto=compress&cs=tinysrgb&w=1920" class="d-block w-100" alt="Mountain view in Macon County">
+                <div class="carousel-caption d-md-block">
+                    <h1>Welcome to Macon County</h1>
+                    <p>Franklin | Highlands | Nantahala | Otto | North Carolina</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1920" class="d-block w-100" alt="Scenic bridge in mountain area">
+                <div class="carousel-caption d-md-block">
+                    <h2>Serving Our Community Since 1828</h2>
+                    <p>Committed to quality services and sustainable growth</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.pexels.com/photos/280221/pexels-photo-280221.jpeg?auto=compress&cs=tinysrgb&w=1920" class="d-block w-100" alt="Historic courthouse building">
+                <div class="carousel-caption d-md-block">
+                    <h2>Your Local Government</h2>
+                    <p>Accessible services for residents and businesses</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous slide">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next slide">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Quick Links Section -->
+    <div class="container py-5">
+        <h2 class="text-center mb-4">How Do I...?</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Pay Taxes</h3>
+                        <p class="card-text">Pay property taxes and view tax records online.</p>
+                        <a href="#" class="btn btn-primary">Pay Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Access GIS Maps</h3>
+                        <p class="card-text">Search property records and view interactive maps.</p>
+                        <a href="#" class="btn btn-primary">View Maps</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Apply for Permits</h3>
+                        <p class="card-text">Building permits, inspections, and zoning information.</p>
+                        <a href="departments.html#planning" class="btn btn-primary">Get Permits</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Contact Us</h3>
+                        <p class="card-text">Get in touch with county offices and departments.</p>
+                        <a href="contact.html" class="btn btn-primary">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News & Events Section - SHORTENED -->
+    <div class="container py-5">
+        <div class="row">
+            <!-- News Section -->
+            <div class="col-md-8 mb-4">
+                <h2 class="mb-4">Latest News</h2>
+                <div class="card mb-3 news-card">
+                    <div class="card-body">
+                        <h3 class="card-title h5">County Commission Meeting - December 15, 2025</h3>
+                        <p class="card-text text-muted small">Posted: December 1, 2025</p>
+                        <p class="card-text">The Board of Commissioners will hold its regular monthly meeting on Tuesday, December 15 at 6:00 PM in the County Administration Building.</p>
+                        <a href="#" class="btn btn-sm btn-primary">Read More</a>
+                    </div>
+                </div>
+                <div class="card mb-3 news-card">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Winter Weather Preparedness Tips</h3>
+                        <p class="card-text text-muted small">Posted: November 28, 2025</p>
+                        <p class="card-text">Macon County Emergency Management reminds residents to prepare for winter weather. Stock up on supplies and sign up for emergency alerts.</p>
+                        <a href="#" class="btn btn-sm btn-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Section -->
+            <div class="col-md-4">
+                <h2 class="mb-4">Upcoming Events</h2>
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <h3 class="h6 mb-1">Board of Commissioners Meeting</h3>
+                        <p class="mb-1 small"><strong>December 15, 2025</strong></p>
+                        <p class="mb-0 small text-muted">6:00 PM - County Administration</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 mb-1">Holiday Tree Lighting</h3>
+                        <p class="mb-1 small"><strong>December 18, 2025</strong></p>
+                        <p class="mb-0 small text-muted">6:00 PM - Downtown Franklin</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 mb-1">Senior Center Holiday Lunch</h3>
+                        <p class="mb-1 small"><strong>December 20, 2025</strong></p>
+                        <p class="mb-0 small text-muted">12:00 PM - Senior Center</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 mb-1">New Year's Day - Offices Closed</h3>
+                        <p class="mb-1 small"><strong>January 1, 2026</strong></p>
+                        <p class="mb-0 small text-muted">All County Offices</p>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary mt-3 w-100">View Full Calendar</a>
+            </div>
+        </div>
+    </div>
+
+<!-- Footer with Logo -->
+    <footer class="py-4 text-white">
+        <div class="container text-center">
+            <img src="img/LOGO_Macon_trans.png" alt="Macon County Seal" class="footer-logo">
+            <p class="mb-2"><strong>Macon County, North Carolina</strong></p>
+            <p class="mb-2">5 West Main Street | Franklin, NC 28734 | (828) 349-2000</p>
+            <p class="small mb-2">&copy; 2025 Macon County Government. All Rights Reserved.</p>
+            <p class="small mb-0">Images courtesy of <a href="https://www.pexels.com" class="text-white" target="_blank">Pexels.com</a></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

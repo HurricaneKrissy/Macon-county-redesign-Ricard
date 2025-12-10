@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Macon County, NC</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Contact Macon County government offices, send feedback, and find location and hours information.">
+    <meta name="keywords" content="contact Macon County, county offices, government contact, Franklin NC">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+   <style>
+        :root {
+            --macon-blue: #1e3a8a;
+            --seal-gold: #ca8a04;
+            --dark-slate: #1f2937;
+            --cloud-gray: #f3f4f6;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-slate);
+            background-color: var(--cloud-gray);
+        }
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            background-color: var(--macon-blue) !important;
+            padding: 20px 0;
+        }
+        .navbar-brand {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .navbar-brand img {
+            height: 90px;
+            width: auto;
+        }
+        .nav-link {
+            font-size: 1.1rem !important;
+            font-weight: 600 !important;
+            padding: 8px 16px !important;
+            color: white !important;
+        }
+        .nav-link:hover {
+            color: var(--seal-gold) !important;
+        }
+        .dropdown-menu {
+            font-size: 1rem;
+        }
+        
+        /* PHOTO HEADER */
+        .photo-header {
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0;
+            color: white !important;
+            text-align: center;
+            position: relative;
+        }
+        .photo-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .photo-header .container {
+            position: relative;
+            z-index: 1;
+        }
+        .photo-header h1 {
+            font-size: 3.5rem !important;
+            font-weight: 800 !important;
+            margin-bottom: 15px;
+            color: white !important;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+        }
+        .photo-header .lead {
+            font-size: 1.5rem;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        /* FORM STYLING */
+        .form-label {
+            font-weight: 600;
+            color: var(--macon-blue);
+        }
+        .form-control {
+            border: 2px solid #d1d5db;
+            padding: 10px;
+        }
+        .form-control:focus {
+            border-color: var(--macon-blue);
+            box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.25);
+        }
+        
+        /* CARDS */
+        .card {
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            height: 100%;
+            background-color: white;
+        }
+        .card-title {
+            color: var(--macon-blue);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        /* INFO BOXES - NEW SIMPLER STYLE */
+        .info-box {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            margin-bottom: 20px;
+        }
+        .info-box h3 {
+            color: var(--macon-blue);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* SECTION HEADINGS */
+        .container h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--macon-blue);
+            margin-bottom: 30px;
+        }
+        
+        /* BUTTONS */
+        .btn-primary {
+            background-color: var(--seal-gold);
+            border-color: var(--seal-gold);
+            color: var(--dark-slate);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 10px 24px;
+            border-radius: 6px;
+        }
+        .btn-primary:hover {
+            background-color: #b47804;
+            border-color: #b47804;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* DEPARTMENT TABLE STYLING */
+        .dept-table {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+        .dept-table th {
+            background-color: var(--macon-blue);
+            color: white;
+            font-weight: 700;
+            padding: 15px;
+            border: none;
+        }
+        .dept-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .dept-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .dept-table tbody tr:hover {
+            background-color: var(--cloud-gray);
+        }
+        
+        /* FOOTER WITH LOGO */
+        footer {
+            background-color: var(--dark-slate);
+        }
+        footer .footer-logo {
+            height: 140px;
+            width: auto;
+            max-width: 140px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="img/LOGO_Macon_trans.png" alt="Macon County official seal showing courthouse and established 1828">
+                <span class="ms-2">Macon County, NC</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="government.html" id="govDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Government
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="govDropdown">
+                            <li><a class="dropdown-item" href="government.html">Overview</a></li>
+                            <li><a class="dropdown-item" href="government.html#commissioners">Board of Commissioners</a></li>
+                            <li><a class="dropdown-item" href="government.html#manager">County Manager</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="departments.html" id="deptDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Departments
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="deptDropdown">
+                            <li><a class="dropdown-item" href="departments.html">All Departments</a></li>
+                            <li><a class="dropdown-item" href="departments.html#health">Health Services</a></li>
+                            <li><a class="dropdown-item" href="departments.html#planning">Planning & Permits</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="public-safety.html">Public Safety</a></li>
+                    <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html" aria-current="page">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="photo-header" style="background-image: url('https://images.pexels.com/photos/296115/pexels-photo-296115.jpeg?auto=compress&cs=tinysrgb&w=1920');">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p class="lead">We're here to help you connect with county services</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <!-- Contact Form and Info Section -->
+        <div class="row mb-5">
+            <!-- Contact Form (Left Column) -->
+            <div class="col-lg-7 mb-4">
+                <h2>Send Us a Message</h2>
+                <form>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone">
+                    </div>
+                    <div class="mb-3">
+                        <label for="department" class="form-label">Department</label>
+                        <select class="form-control" id="department">
+                            <option>Select a department...</option>
+                            <option>County Manager</option>
+                            <option>Tax Department</option>
+                            <option>Health Department</option>
+                            <option>Planning & Permits</option>
+                            <option>Sheriff's Office</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Contact Information (Right Column) -->
+            <div class="col-lg-5">
+                <h2>Contact Information</h2>
+                
+                <!-- Main Office -->
+                <div class="info-box">
+                    <h3>Main Office</h3>
+                    <p class="mb-2"><strong>Address:</strong><br>
+                    Macon County Administration Building<br>
+                    5 West Main Street<br>
+                    Franklin, NC 28734</p>
+                    <p class="mb-2"><strong>Phone:</strong> (828) 349-2000</p>
+                    <p class="mb-2"><strong>Fax:</strong> (828) 349-2001</p>
+                    <p class="mb-0"><strong>Email:</strong> info@maconnc.org</p>
+                </div>
+
+                <!-- Office Hours -->
+                <div class="info-box">
+                    <h3>Office Hours</h3>
+                    <p class="mb-2"><strong>Monday – Friday:</strong><br>8:00 AM – 5:00 PM</p>
+                    <p class="mb-3"><strong>Weekends:</strong><br>Closed</p>
+                    <p class="small mb-0" style="padding-top: 10px; border-top: 1px solid #e5e7eb;"><strong>Note:</strong> Some departments have different hours. Please call ahead to confirm availability.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Department Directory Table -->
+        <div class="row">
+            <div class="col-12">
+                <h2 class="mb-4">Department Directory</h2>
+                <div class="table-responsive">
+                    <table class="table dept-table mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Department</th>
+                                <th scope="col">Phone</th>
+                                <th scope="col">Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>County Manager</strong></td>
+                                <td>(828) 349-2100</td>
+                                <td>manager@maconnc.org</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tax Department</strong></td>
+                                <td>(828) 349-2094</td>
+                                <td>tax@maconnc.org</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Health Department</strong></td>
+                                <td>(828) 349-2081</td>
+                                <td>health@maconnc.org</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Planning & Permits</strong></td>
+                                <td>(828) 349-2102</td>
+                                <td>planning@maconnc.org</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sheriff's Office</strong></td>
+                                <td>Emergency: 911<br>Non-Emergency: (828) 349-2100</td>
+                                <td>sheriff@maconnc.org</td>
+                            </tr>
+                            <tr>
+                                <td><strong>GIS / IT Services</strong></td>
+                                <td>(828) 349-2089</td>
+                                <td>gis@maconnc.org</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with Logo -->
+    <footer class="py-4 text-white mt-5">
+        <div class="container text-center">
+            <img src="img/LOGO_Macon_trans.png" alt="Macon County Seal" class="footer-logo">
+            <p class="mb-2"><strong>Macon County, North Carolina</strong></p>
+            <p class="mb-2">5 West Main Street | Franklin, NC 28734 | (828) 349-2000</p>
+            <p class="small mb-2">&copy; 2025 Macon County Government. All Rights Reserved.</p>
+            <p class="small mb-0">Images courtesy of <a href="https://www.pexels.com" class="text-white" target="_blank">Pexels.com</a></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
